@@ -1,0 +1,372 @@
+/* =========================================================
+   John Gerard R. Tan — Personal Site
+   Theme: "Studio Corkboard" — a craft portfolio pinned to a board
+   ========================================================= */
+
+:root {
+  --paper: #F2E9D8;
+  --paper-dark: #E4D6B8;
+  --card: #FBF6EC;
+  --ink: #1B2A4A;
+  --ink-soft: #46567A;
+  --amber: #D9A441;
+  --amber-deep: #B9832A;
+  --pine: #2F6E63;
+  --thread: #B5533C;
+  --radius: 6px;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--paper-dark) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'Work Sans', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.06em;
+}
+
+a { color: var(--pine); }
+a:hover { color: var(--ink); }
+
+/* ---------- Navbar: folder tabs on a board ---------- */
+.tabs-nav {
+  background: var(--ink);
+  padding-top: 0.6rem;
+}
+
+.tabs-nav .brand-stamp {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  color: var(--amber);
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transform: rotate(-6deg);
+}
+
+.tabs-nav .navbar-brand {
+  color: var(--paper) !important;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tabs-nav .nav-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--paper-dark) !important;
+  background: transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0.85rem 1.1rem !important;
+  margin-left: 4px;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tabs-nav .nav-link:hover {
+  transform: translateY(-3px);
+  color: var(--paper) !important;
+}
+
+.tabs-nav .nav-link.active {
+  background: var(--paper);
+  color: var(--ink) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 -2px 0 var(--amber) inset;
+}
+
+/* ---------- Pinned card / signature element ---------- */
+.pin-card {
+  background: var(--card);
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(27, 42, 74, 0.16);
+  position: relative;
+  padding: 1.75rem;
+}
+
+.pin-card::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 64px;
+  height: 26px;
+  background: rgba(217, 164, 65, 0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.pin-card.tilt-left { transform: rotate(-2deg); }
+.pin-card.tilt-right { transform: rotate(1.5deg); }
+
+.stitched {
+  border: 2px dashed var(--ink-soft);
+  border-radius: var(--radius);
+}
+
+/* ---------- Photo: pinned polaroid ---------- */
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 42px 12px;
+  box-shadow: 0 14px 28px rgba(27, 42, 74, 0.25);
+  transform: rotate(-4deg);
+  display: inline-block;
+  position: relative;
+}
+
+.polaroid img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+}
+
+.polaroid .caption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.polaroid .tape {
+  position: absolute;
+  width: 70px;
+  height: 24px;
+  background: rgba(47, 110, 99, 0.55);
+  top: -12px;
+  left: -18px;
+  transform: rotate(-40deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* ---------- Hero ---------- */
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.underline-scribble {
+  display: block;
+  width: 210px;
+  max-width: 60%;
+  height: auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.4rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-ink:hover { background: var(--pine); color: #fff; transform: translateY(-2px); }
+
+.btn-outline-ink {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 0.7rem 1.35rem;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn-outline-ink:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+/* ---------- Section labels ---------- */
+.section-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-tag::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--amber-deep);
+  display: inline-block;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  color: var(--ink);
+}
+
+/* ---------- Skill / supply cards ---------- */
+.supply-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  height: 100%;
+  border-top: 4px solid var(--pine);
+  box-shadow: 0 8px 18px rgba(27, 42, 74, 0.10);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.supply-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 28px rgba(27, 42, 74, 0.18);
+}
+.supply-card .supply-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.7rem;
+  display: inline-block;
+}
+.supply-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.supply-card p {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+/* ---------- Badge / achievement ---------- */
+.badge-seal {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px dashed var(--amber-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--card);
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: center;
+  flex-shrink: 0;
+}
+.badge-seal strong {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.badge-seal span {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper-dark);
+  padding: 2.2rem 0;
+  margin-top: 4rem;
+}
+.site-footer a { color: var(--amber); }
+.site-footer .font-mono { color: var(--paper-dark); }
+
+/* ---------- Contact ---------- */
+.postcard {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgba(27, 42, 74, 0.16);
+  overflow: hidden;
+}
+.postcard .stamp {
+  width: 70px;
+  height: 84px;
+  border: 2px dashed var(--amber-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber-deep);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  text-align: center;
+  transform: rotate(4deg);
+}
+
+.form-control {
+  background: var(--paper);
+  border: 2px solid var(--paper-dark);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.form-control:focus {
+  background: var(--paper);
+  border-color: var(--pine);
+  box-shadow: 0 0 0 0.2rem rgba(47, 110, 99, 0.18);
+  color: var(--ink);
+}
+label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+/* ---------- Accessibility ---------- */
+a:focus-visible, button:focus-visible, .nav-link:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767.98px) {
+  .polaroid img { width: 190px; height: 190px; }
+}
