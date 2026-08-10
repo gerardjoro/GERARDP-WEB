@@ -63,21 +63,21 @@
     <div class="col-lg-7 reveal">
       <div class="pin-card stitched">
         <p class="section-tag mb-3">Send a message</p>
-        <form id="contact-form" novalidate>
+        <form id="contact-form" action="https://formspree.io/f/xbgrgkov" method="POST" novalidate>
           <div class="mb-3">
             <label for="cf-name" class="form-label">Your name</label>
-            <input type="text" class="form-control" id="cf-name" required>
+            <input type="text" class="form-control" id="cf-name" name="name" required>
           </div>
           <div class="mb-3">
             <label for="cf-email" class="form-label">Your email</label>
-            <input type="email" class="form-control" id="cf-email" required>
+            <input type="email" class="form-control" id="cf-email" name="email" required>
           </div>
           <div class="mb-4">
             <label for="cf-message" class="form-label">Message</label>
-            <textarea class="form-control" id="cf-message" rows="4" required></textarea>
+            <textarea class="form-control" id="cf-message" name="message" rows="4" required></textarea>
           </div>
           <button type="submit" class="btn-ink">Send message &rarr;</button>
-          <p class="mt-3 mb-0" style="font-size: 0.8rem; color: var(--ink-soft);">This opens your email app with the message pre-filled.</p>
+          <p id="cf-status" class="mt-3 mb-0" style="font-size: 0.85rem; color: var(--ink-soft);">Messages go straight to my inbox.</p>
         </form>
       </div>
     </div>
